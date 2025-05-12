@@ -1,0 +1,16 @@
+[project]
+name = "cpunkr"
+version = "0.0.2"
+description = "A collection of scripts to help with Cyberpunk 2077 modding."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    'pillow',
+    'numpy',
+    "pydantic>=2.11.4",
+]
+[project.optional-dependencies]
+blender = [
+    'bpy',
+    'mathutils',
+]
