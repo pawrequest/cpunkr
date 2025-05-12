@@ -10,7 +10,7 @@ from conform_images import make_both_dims_power_of_two
 from inkatlas_part import InkAtlasPart, InkAtlasClippingRectUV, PartName, InkAtlasClippingRect
 from json_gnerators import empty_atlas_data2, empty_slot
 
-OUTPUT_FOLDER = __file__.parent.parent.parent / "data"
+OUTPUT_FOLDER = Path(__file__).parent.parent.parent / "data"
 INPUT_FOLDER = r"D:\data\cp77\1024"
 ATLAS_NAME = "randy"
 OUTPUT_FOLDER = Path(OUTPUT_FOLDER)
@@ -65,6 +65,7 @@ def make_parts_from_layout(layout: AtlasLayout, atlas_name:str) -> List[InkAtlas
 
 
 def generate_inkatlas(*, spacing: int = 1, in_dir:Path=INPUT_FOLDER, out_dir=OUTPUT_FOLDER, atlas_name = ATLAS_NAME):
+    out_dir.mkdir(parents=True, exist_ok=True)
     image_files = [file for file in in_dir.iterdir() if file.suffix == ".png"]
     images = [Image.open(file) for file in image_files]
     layout = AtlasLayout(images, spacing)

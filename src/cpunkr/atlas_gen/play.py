@@ -2,7 +2,7 @@ from pathlib import Path
 
 from inkatlas_generator import generate_inkatlas
 
-OUTPUT_FOLDER = r"C:\prdev\mod\cyberpunk_pr\data"
+OUTPUT_FOLDER = Path(__file__).parent.parent.parent.parent / "output"
 INPUT_FOLDER = r"D:\data\cp77\1024"
 ATLAS_NAME = "randy"
 OUTPUT_FOLDER = Path(OUTPUT_FOLDER)

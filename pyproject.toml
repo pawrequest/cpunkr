@@ -1,6 +1,6 @@
 [project]
 name = "cpunkr"
-version = "0.0.2"
+version = "0.0.3"
 description = "A collection of scripts to help with Cyberpunk 2077 modding."
 readme = "README.md"
 requires-python = ">=3.13"

@@ -10,8 +10,13 @@ ArchiveOrRaw = Literal["archive", "raw"]
 
 class AtlasBase(BaseModel):
     model_config = ConfigDict(
-        populate_by_name=True,
+        # populate_by_name=True,
+        validate_by_name = True,
+        validate_by_alias = True,
     )
+
+
+
 
     # class Config:
     #     allow_population_by_field_name = True
