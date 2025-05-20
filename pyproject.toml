@@ -1,19 +1,26 @@
 [project]
 name = "cpunkr"
-version = "0.0.9"
+version = "0.0.11"
 description = "A collection of scripts to help with Cyberpunk 2077 modding."
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "pydantic>=2.0.0",
     "pawlogger",
-    "pillow>=11.2.1",
-    "numpy>=2.2.6",
+    "pillow>=11.0.0",
+    "numpy",
     "loguru>=0.7.3",
+
 ]
 
 
 
 [tool.uv.sources]
 pawlogger = { git = "https://github.com/pawrequest/pawlogger.git" }
+
+[tool.ruff]
+line-length = 120
+extend-select = ["Q", "RUF100", "UP"]
+flake8-quotes = { inline-quotes = "single", multiline-quotes = "double" }
+format.quote-style = "single"
 

@@ -4,11 +4,6 @@ import os
 import shutil
 import subprocess
 from pathlib import Path
-from pawlogger import get_logger
-
-from cpunkr.atlas_gen.generate_inkatlas_og_func import generate_atlas_og
-
-
 from loguru import logger
 from functools import partial
 
@@ -62,7 +57,7 @@ def wkit_import(in_dir, out_dir):
     wkit_command('import', '-p', in_dir, '-o', out_dir)
 
 
-def archive_info(archive_path:Path):
+def archive_info(archive_path: Path):
     """
          Display information of an .archive file.
     Usage:
@@ -169,18 +164,18 @@ def wkit_convert(in_json: Path, out_dir: Path, serialise=False):
     wkit_command('convert', cmd_i, in_json)
 
 
-def move_atlas(atlas_raw, out_dir):
-    atlas_archive = out_dir / atlas_raw.name
-    if atlas_archive.exists():
-        wkit_log(f'Atlas file {atlas_archive} exists, deleting')
-        atlas_archive.unlink()
-    shutil.move(atlas_raw, atlas_archive)
-    wkit_log(f'Moved atlas file {atlas_raw} to {atlas_archive}')
+def move_atlas(atlas_json, out_dir):
+    atlas_inkatlas = out_dir / atlas_json.name
+    if atlas_inkatlas.exists():
+        wkit_log(f'Atlas file {atlas_inkatlas} exists, deleting')
+        atlas_inkatlas.unlink()
+    shutil.move(atlas_json, atlas_inkatlas)
+    wkit_log(f'Moved atlas file {atlas_json} to {atlas_inkatlas}')
 
 
 def wkit_import_convert(*, archive_images, atlas_json, raw_images):
     wkit_import(in_dir=raw_images, out_dir=archive_images)  # xmbs to /archive
     wkit_convert(in_json=atlas_json, out_dir=archive_images)  # atlas to /archive
     inkatlas = atlas_json.with_suffix('')  # .atlas
-    move_atlas(atlas_raw=inkatlas, out_dir= archive_images)
+    move_atlas(atlas_json=inkatlas, out_dir= archive_images)
 
