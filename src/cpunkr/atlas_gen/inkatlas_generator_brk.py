@@ -4,11 +4,10 @@ from pathlib import Path
 from typing import List
 
 from PIL import Image
-from pydantic import BaseModel, Field
 
-from conform_images import make_both_dims_power_of_two
-from inkatlas_part import InkAtlasPart, InkAtlasClippingRectUV, PartName, InkAtlasClippingRect
-from json_gnerators import empty_atlas_data2, empty_slot
+from .conform_images import make_both_dims_power_of_two
+from .inkatlas_part import InkAtlasPart, InkAtlasClippingRectUV, PartName, InkAtlasClippingRect
+from .json_gnerators import empty_atlas_data2
 
 OUTPUT_FOLDER = Path(__file__).parent.parent.parent / "data"
 INPUT_FOLDER = r"D:\data\cp77\1024"

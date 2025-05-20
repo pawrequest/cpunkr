@@ -1,16 +1,19 @@
 [project]
 name = "cpunkr"
-version = "0.0.3"
+version = "0.0.9"
 description = "A collection of scripts to help with Cyberpunk 2077 modding."
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    'pillow',
-    'numpy',
-    "pydantic>=2.11.4",
+    "pydantic>=2.0.0",
+    "pawlogger",
+    "pillow>=11.2.1",
+    "numpy>=2.2.6",
+    "loguru>=0.7.3",
 ]
-[project.optional-dependencies]
-blender = [
-    'bpy',
-    'mathutils',
-]
+
+
+
+[tool.uv.sources]
+pawlogger = { git = "https://github.com/pawrequest/pawlogger.git" }
+

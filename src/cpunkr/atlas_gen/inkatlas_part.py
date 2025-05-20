@@ -1,6 +1,6 @@
 from pydantic import Field
 
-from util_types import AtlasBase
+from .util_types import AtlasBase
 
 
 class InkAtlasClippingRect(AtlasBase):
