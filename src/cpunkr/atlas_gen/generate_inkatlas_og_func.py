@@ -212,17 +212,17 @@ def generate_atlas_og(icon_folder, output_folder, atlas_name):
 
 
 
-    log_atlas(f"inkatlas.json saved to {output_file}")
+    # log_atlas(f"inkatlas.json saved to {output_file}")
 
     # Save the combined image
     combined_image_path = os.path.join(output_folder, atlas_name + ".png")
     combined_image.save(combined_image_path)
-    log_atlas(f"4k Combined image saved to {combined_image_path}")
+    # log_atlas(f"4k Combined image saved to {combined_image_path}")
     # Save the resized image with "_1080" suffix
     resized_image = combined_image.resize((total_width // 2, total_height // 2),resample=None, box=None, reducing_gap=None)
     combined_image_path_1080 = combined_image_path.replace(".png", "_1080.png")
     resized_image.save(combined_image_path_1080)    
-    log_atlas(f"1080 Combined image saved to {combined_image_path_1080}")
+    # log_atlas(f"1080 Combined image saved to {combined_image_path_1080}")
 
 
 def get_source_dir_and_pngs(icon_folder):

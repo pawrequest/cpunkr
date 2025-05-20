@@ -1,25 +1,17 @@
 """https://wiki.redmodding.org/wolvenkit/wolvenkit-cli/usage/command-list"""
 
-import os
 import shutil
 import subprocess
 from pathlib import Path
-from loguru import logger
-from functools import partial
 
-wkit_log = partial(logger.info, category='wkit command')
-WKIT_EXE = os.getenv(
-    'WKIT', r'C:\Program Files (x86)\WolvenKit.Console-8.16.1\WolvenKit.CLI.exe'
-)
-HOT_DIR = Path(r'D:\GAMES\Cyberpunk 2077\archive\pc\hot')
-MOD_DIR = Path(r'D:\GAMES\Cyberpunk 2077\archive\pc\mod')
+from cpunkr.config import wkit_log, WKIT_EXE
 
 
 def wkit_command(cmd, *args):
     """https://wiki.redmodding.org/wolvenkit/wolvenkit-cli/usage/command-list"""
     args = [str(arg) for arg in args]
     wkit_log(f"{cmd} {' '.join(args)}")
-    subprocess.run(
+    return subprocess.run(
         [
             WKIT_EXE,
             cmd,
@@ -57,7 +49,7 @@ def wkit_import(in_dir, out_dir):
     wkit_command('import', '-p', in_dir, '-o', out_dir)
 
 
-def archive_info(archive_path: Path):
+def wkit_archive_info(archive_path: Path):
     """
          Display information of an .archive file.
     Usage:
@@ -75,7 +67,7 @@ def archive_info(archive_path: Path):
                                                                   diag[nostic]. [default: Normal]
       -?, -h, --help                                              Show help and usage information
     """
-    wkit_command('archive', archive_path, '-d')
+    return wkit_command('archive', archive_path, '-d')
 
 
 def wkit_pack(*in_files, out_dir=None):
@@ -173,9 +165,9 @@ def move_atlas(atlas_json, out_dir):
     wkit_log(f'Moved atlas file {atlas_json} to {atlas_inkatlas}')
 
 
-def wkit_import_convert(*, archive_images, atlas_json, raw_images):
-    wkit_import(in_dir=raw_images, out_dir=archive_images)  # xmbs to /archive
-    wkit_convert(in_json=atlas_json, out_dir=archive_images)  # atlas to /archive
+def wkit_import_convert(*, atlas_images, atlas_json, raw_images):
+    wkit_import(in_dir=raw_images, out_dir=atlas_images)  # xmbs to /archive
+    wkit_convert(in_json=atlas_json, out_dir=atlas_images)  # atlas to /archive
     inkatlas = atlas_json.with_suffix('')  # .atlas
-    move_atlas(atlas_json=inkatlas, out_dir= archive_images)
+    move_atlas(atlas_json=inkatlas, out_dir= atlas_images)
 
