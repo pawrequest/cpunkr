@@ -1,7 +1,8 @@
-"""https://wiki.redmodding.org/wolvenkit/wolvenkit-cli/usage/command-list"""
+"""Python wrapper for Wkit commands. Docstrings are from the underlying native funcs - not all params are implemented in python yet"""
 
 import shutil
 import subprocess
+from enum import StrEnum
 from pathlib import Path
 
 from cpunkr.config import wkit_log, WKIT_EXE
@@ -22,7 +23,7 @@ def wkit_command(cmd, *args):
     )
 
 
-def wkit_import(in_dir, out_dir):
+def wkit_import(path: Path, out_path: Path):
     """
     Description:
       Import raw files into redengine files.
@@ -46,10 +47,18 @@ def wkit_import(in_dir, out_dir):
       -?, -h, --help                                              Show help and usage information
 
     """
-    wkit_command('import', '-p', in_dir, '-o', out_dir)
+    wkit_command('import', '-p', str(path), '-o', str(out_path))
 
+class Verbosity (StrEnum):
+    QUIET = 'q'
+    MINIMAL = 'm'
+    NORMAL = 'n'
+    DETAILED = 'd'
+    DIAGNOSTIC = 'diag'
 
-def wkit_archive_info(archive_path: Path):
+def wkit_archive_info(
+    archive_path: Path, *, diff: bool = False, pattern: str = None, regex: str = None, list_files: bool = False, verbosity: Verbosity = Verbosity.NORMAL
+):
     """
          Display information of an .archive file.
     Usage:
@@ -67,6 +76,17 @@ def wkit_archive_info(archive_path: Path):
                                                                   diag[nostic]. [default: Normal]
       -?, -h, --help                                              Show help and usage information
     """
+    args = [str(archive_path)]
+    if diff:
+        args.append('-d')
+    if pattern:
+        args += ['-w', pattern]
+    if regex:
+        args += ['-r', regex]
+    if list_files:
+        args.append('-l')
+    args += ['-v', verbosity]
+
     return wkit_command('archive', archive_path, '-d')
 
 
@@ -166,7 +186,7 @@ def move_atlas(atlas_json, out_dir):
 
 
 def wkit_import_convert(*, atlas_images, atlas_json, raw_images):
-    wkit_import(in_dir=raw_images, out_dir=atlas_images)  # xmbs to /archive
+    wkit_import(path=raw_images, out_path=atlas_images)  # xmbs to /archive
     wkit_convert(in_json=atlas_json, out_dir=atlas_images)  # atlas to /archive
     inkatlas = atlas_json.with_suffix('')  # .atlas
     move_atlas(atlas_json=inkatlas, out_dir= atlas_images)
