@@ -1,15 +1,15 @@
 
 import os
-import sys
 import re
 import json
-from PIL import Image
-from loguru import logger
-from functools import partial
-log_atlas = partial(logger.info, category='inkatlas')
 
-def generate_atlas_og(icon_folder, output_folder, atlas_name):
-    log_atlas(f"Generating atlas from {icon_folder} to {output_folder} with name {atlas_name}")
+from PIL import Image
+
+from cpunkr.config import logger
+
+
+def generate_atlas_og(*, icon_folder, output_folder, atlas_name):
+    logger.info(f"Generating atlas from {icon_folder} to {output_folder} with name {atlas_name}")
     icon_folder, png_files = get_source_dir_and_pngs(icon_folder)
     output_folder  = get_output_dir(output_folder)
 
@@ -212,17 +212,13 @@ def generate_atlas_og(icon_folder, output_folder, atlas_name):
 
 
 
-    # log_atlas(f"inkatlas.json saved to {output_file}")
 
     # Save the combined image
     combined_image_path = os.path.join(output_folder, atlas_name + ".png")
     combined_image.save(combined_image_path)
-    # log_atlas(f"4k Combined image saved to {combined_image_path}")
-    # Save the resized image with "_1080" suffix
     resized_image = combined_image.resize((total_width // 2, total_height // 2),resample=None, box=None, reducing_gap=None)
     combined_image_path_1080 = combined_image_path.replace(".png", "_1080.png")
     resized_image.save(combined_image_path_1080)    
-    # log_atlas(f"1080 Combined image saved to {combined_image_path_1080}")
 
 
 def get_source_dir_and_pngs(icon_folder):

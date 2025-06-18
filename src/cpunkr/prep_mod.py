@@ -1,13 +1,14 @@
 import os
 from pathlib import Path
 
+from pawlogger import get_loguru
+
 from cpunkr.atlas_gen.generate_inkatlas_og_func import generate_atlas_og
-from cpunkr.wkit import wkit_import_convert, wkit_pack, wkit_archive_info
+from cpunkr.wkit import wkit_archive_info, wkit_import_convert, wkit_pack
 from cpunkr.config import HOT_DIR, MOD_DIR
-from pawlogger import get_logger, get_loguru
 
 logger = get_loguru()
-WKIT_EXE = os.getenv('WKIT', r'C:\Program Files (x86)\WolvenKit.Console-8.16.1\WolvenKit.CLI.exe')
+WKIT_EXE = os.getenv('WKIT_EXE', r'C:\Program Files (x86)\WolvenKit.Console-8.16.1\WolvenKit.CLI.exe')
 
 
 def import_replace_archive_images(
@@ -40,9 +41,3 @@ def import_replace_archive_images(
     if archive_info:
         packed = pack_to if pack_to != HOT_DIR else MOD_DIR
         wkit_archive_info(packed / f'{mod_name}.archive')
-
-
-if __name__ == '__main__':
-    import_replace_archive_images(
-        img_in=Path(r'C:\prdev\mod\RedSwarm\data\rand\inputs'), atlas_name='randy', mod_name='alberta'
-    )

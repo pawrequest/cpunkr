@@ -5,13 +5,13 @@ import subprocess
 from enum import StrEnum
 from pathlib import Path
 
-from cpunkr.config import wkit_log, WKIT_EXE
+from cpunkr.config import logger, WKIT_EXE
 
 
 def wkit_command(cmd, *args):
     """https://wiki.redmodding.org/wolvenkit/wolvenkit-cli/usage/command-list"""
     args = [str(arg) for arg in args]
-    wkit_log(f"{cmd} {' '.join(args)}")
+    logger.info(f"{cmd} {' '.join(args)}")
     return subprocess.run(
         [
             WKIT_EXE,
@@ -179,10 +179,10 @@ def wkit_convert(in_json: Path, out_dir: Path, serialise=False):
 def move_atlas(atlas_json, out_dir):
     atlas_inkatlas = out_dir / atlas_json.name
     if atlas_inkatlas.exists():
-        wkit_log(f'Atlas file {atlas_inkatlas} exists, deleting')
+        logger.info(f'Atlas file {atlas_inkatlas} exists, deleting')
         atlas_inkatlas.unlink()
     shutil.move(atlas_json, atlas_inkatlas)
-    wkit_log(f'Moved atlas file {atlas_json} to {atlas_inkatlas}')
+    logger.info(f'Moved atlas file {atlas_json} to {atlas_inkatlas}')
 
 
 def wkit_import_convert(*, atlas_images, atlas_json, raw_images):
