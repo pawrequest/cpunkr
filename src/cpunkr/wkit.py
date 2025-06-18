@@ -176,7 +176,7 @@ def wkit_convert(in_json: Path, out_dir: Path, serialise=False):
     wkit_command('convert', cmd_i, in_json)
 
 
-def move_atlas(atlas_json, out_dir):
+def replace_inkatlas(atlas_json, out_dir):
     atlas_inkatlas = out_dir / atlas_json.name
     if atlas_inkatlas.exists():
         logger.info(f'Atlas file {atlas_inkatlas} exists, deleting')
@@ -189,5 +189,5 @@ def wkit_import_convert(*, atlas_images, atlas_json, raw_images):
     wkit_import(path=raw_images, out_path=atlas_images)  # xmbs to /archive
     wkit_convert(in_json=atlas_json, out_dir=atlas_images)  # atlas to /archive
     inkatlas = atlas_json.with_suffix('')  # .atlas
-    move_atlas(atlas_json=inkatlas, out_dir= atlas_images)
+    replace_inkatlas(atlas_json=inkatlas, out_dir= atlas_images)
 

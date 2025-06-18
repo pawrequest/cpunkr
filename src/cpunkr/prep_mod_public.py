@@ -11,16 +11,24 @@ def import_replace_archive_images(
     img_in: Path,
     pack_to: Path = None,
     atlas_name: str = None,
-    # pack_to: Path = HOT_DIR,
     generate_inkatlas: bool = True,
     convert_cr2w: bool = True,
-    # pack: bool = True,
     archive_info: bool = True,
 ):
+    """
+    Import images from a directory, generate an atlas, convert to CR2W format, and pack into an archive.
+    :param mod_name: Name of the mod.
+    :param img_in: Path to the input image directory.
+    :param pack_to: Path to the output archive directory - if None we do not pack.
+    :param atlas_name: Name of the atlas to be generated. Defaults to mod_name.
+    :param generate_inkatlas: Whether to generate the atlas using inkatlas. Defaults to True.
+    :param convert_cr2w: Whether to convert images to CR2W format. Defaults to True.
+    :param archive_info: Whether to dump archive info after packing. Defaults to True.
+    """
+
     atlas_name = atlas_name or mod_name
     root = img_in.parent
     combined_images = root / f'raw/{mod_name}/images'
-    # atlas_images = root / f'atlas/{mod_name}/images'
     atlas_images = root / f'atlas/{mod_name}/{mod_name}/images'
     inkatlas_json = combined_images / rf'{atlas_name}.inkatlas.json'
     [_.mkdir(parents=True, exist_ok=True) for _ in [combined_images, atlas_images]]
