@@ -53,3 +53,5 @@ def make_both_dims_power_of_two(image: Image, threshold=10, resize: Literal['up'
             return image.resize((next_po2, next_po2))
         elif resize == 'down':
             return image.resize((prev_po2, prev_po2))
+        else:
+            raise ValueError(f'Invalid resize option: {resize}. Must be "up" or "down".')
