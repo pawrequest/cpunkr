@@ -26,7 +26,6 @@ def make_both_dims_power_of_two(
         return n if (n & (n - 1)) == 0 else 2 ** n.bit_length()
 
     def previous_power_of_two(n: int) -> int:
-        # Find the previous power of two
         return 2 ** (n.bit_length() - 1)
 
     next_po2 = next_power_of_two(dim_size)
