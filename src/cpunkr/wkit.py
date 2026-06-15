@@ -11,7 +11,7 @@ from cpunkr.config import logger, WKIT_EXE
 def wkit_command(cmd, *args):
     """https://wiki.redmodding.org/wolvenkit/wolvenkit-cli/usage/command-list"""
     args = [str(arg) for arg in args]
-    logger.info(f"{cmd} {' '.join(args)}")
+    logger.info(f"WKit Command Called: {cmd} {' '.join(args)}")
     return subprocess.run(
         [
             WKIT_EXE,
