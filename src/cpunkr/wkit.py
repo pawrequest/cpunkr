@@ -11,7 +11,7 @@ from cpunkr.config import logger, WKIT_EXE
 def wkit_command(cmd, *args):
     """https://wiki.redmodding.org/wolvenkit/wolvenkit-cli/usage/command-list"""
     args = [str(arg) for arg in args]
-    logger.info(f"WKit Command Called: {cmd} {' '.join(args)}")
+    logger.info(f'WKit Command Called: {cmd} {" ".join(args)}')
     return subprocess.run(
         [
             WKIT_EXE,
@@ -49,15 +49,23 @@ def wkit_import(path: Path, out_path: Path):
     """
     wkit_command('import', '-p', str(path), '-o', str(out_path))
 
-class Verbosity (StrEnum):
+
+class Verbosity(StrEnum):
     QUIET = 'q'
     MINIMAL = 'm'
     NORMAL = 'n'
     DETAILED = 'd'
     DIAGNOSTIC = 'diag'
 
+
 def wkit_archive_info(
-    archive_path: Path, *, diff: bool = False, pattern: str = None, regex: str = None, list_files: bool = False, verbosity: Verbosity = Verbosity.NORMAL
+    archive_path: Path,
+    *,
+    diff: bool = False,
+    pattern: str = None,
+    regex: str = None,
+    list_files: bool = False,
+    verbosity: Verbosity = Verbosity.NORMAL,
 ):
     """
          Display information of an .archive file.
@@ -189,5 +197,4 @@ def wkit_import_convert(*, atlas_images, atlas_json, raw_images):
     wkit_import(path=raw_images, out_path=atlas_images)  # xmbs to /archive
     wkit_convert(in_json=atlas_json, out_dir=atlas_images)  # atlas to /archive
     inkatlas = atlas_json.with_suffix('')  # .atlas
-    replace_inkatlas(atlas_json=inkatlas, out_dir= atlas_images)
-
+    replace_inkatlas(atlas_json=inkatlas, out_dir=atlas_images)

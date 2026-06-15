@@ -28,15 +28,11 @@ def generate(atlas_name, input_dir: Path, output_dir: Path):
             )
         except Exception as e:
             print('INKATLAS GENERATOR ERROR: ')
-            print(
-                '-----------------------------------------------------------------------------------------------'
-            )
+            print('-----------------------------------------------------------------------------------------------')
             print('')
             print(f'     Error opening image {png_file}: {e}')
             print('')
-            print(
-                '-----------------------------------------------------------------------------------------------'
-            )
+            print('-----------------------------------------------------------------------------------------------')
             print('')
 
     # Calculate the maximum width of the combined image
@@ -72,9 +68,7 @@ def generate(atlas_name, input_dir: Path, output_dir: Path):
         grid.append(current_row)
 
     # Calculate the total height of the combined image
-    total_height = sum(
-        max(image_data['image'].height for image_data in row) for row in grid
-    )
+    total_height = sum(max(image_data['image'].height for image_data in row) for row in grid)
 
     # Ensure total height is an even number
     total_height += total_height % 2
@@ -84,9 +78,7 @@ def generate(atlas_name, input_dir: Path, output_dir: Path):
         row_width = sum(
             image_data['image'].width for image_data in row
         )  # Calculate the total width of images in the current row
-        total_width = max(
-            total_width, row_width
-        )  # Update the total width if the current row width is greater
+        total_width = max(total_width, row_width)  # Update the total width if the current row width is greater
 
     # Ensure total width does not exceed the maximum width
     total_width = min(total_width, max_width)
@@ -278,20 +270,14 @@ def get_source_dir_and_pngs():
         if not os.path.exists(icon_folder):
             print('')
             print('INKATLAS GENERATOR ERROR:')
-            print(
-                '-----------------------------------------------------------------------------------------------'
-            )
+            print('-----------------------------------------------------------------------------------------------')
             print('')
             print('    The entered path does not exist.')
             print('')
-            print(
-                '-----------------------------------------------------------------------------------------------'
-            )
+            print('-----------------------------------------------------------------------------------------------')
             print('')
             print('INKATLAS GENERATOR INPUT: ')
-            icon_folder = (
-                None  # Reset the input in case env var leads to an invalid path
-            )
+            icon_folder = None  # Reset the input in case env var leads to an invalid path
             continue
         files_in_folder = os.listdir(icon_folder)
 
@@ -300,20 +286,14 @@ def get_source_dir_and_pngs():
         if not png_files:
             print('')
             print('INKATLAS GENERATOR ERROR:')
-            print(
-                '-----------------------------------------------------------------------------------------------'
-            )
+            print('-----------------------------------------------------------------------------------------------')
             print('')
             print('    The entered folder does not contain any PNG files.')
             print('')
-            print(
-                '-----------------------------------------------------------------------------------------------'
-            )
+            print('-----------------------------------------------------------------------------------------------')
             print('')
             print('INKATLAS GENERATOR INPUT: ')
-            icon_folder = (
-                None  # Reset the input in case env var leads to an invalid path
-            )
+            icon_folder = None  # Reset the input in case env var leads to an invalid path
             continue
 
         break  # Exit the loop if the folder contains at least one .png file
@@ -327,9 +307,7 @@ def get_output_dir(output_folder):
         )
         # Check for quotes which will break the input path
         if (output_folder.startswith('"') or output_folder.startswith("'")) and (
-            output_folder.endswith('"')
-            or output_folder.endswith("'")
-            or output_folder.endswith('\\')
+            output_folder.endswith('"') or output_folder.endswith("'") or output_folder.endswith('\\')
         ):
             # Remove the quotes
             output_folder = output_folder[1:-1]

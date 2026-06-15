@@ -9,7 +9,7 @@ def import_replace_archive_images(
     *,
     mod_name: str,
     img_in: Path,
-    pack_to: Path = None, # If None, we do not pack the images into an archive.
+    pack_to: Path = None,  # If None, we do not pack the images into an archive.
     atlas_name: str = None,
     generate_inkatlas: bool = True,
     convert_cr2w: bool = True,
@@ -44,7 +44,7 @@ def import_replace_archive_images(
         wkit_pack(atlas_images.parent.parent, out_dir=pack_to)  # .archive to game dir hot reload
     if archive_info:
         archive_ = pack_to / f'{mod_name}.archive'
-        if pack_to == HOT_DIR and not archive_.exists() :
+        if pack_to == HOT_DIR and not archive_.exists():
             mod_dir_arch = MOD_DIR / f'{mod_name}.archive'
             if mod_dir_arch.exists():
                 archive_ = MOD_DIR / f'{mod_name}.archive'
@@ -56,8 +56,6 @@ if __name__ == '__main__':
     # archive = r"D:\GAMES\Cyberpunk 2077\archive\pc\mod\source.archive"
     # wkit_archive_info(Path(archive))
     # img_path = r"C:\prdev\mod\RedSwarm\data\characters\img\panam"
-    img_path = r"C:\prdev\mod\RedSwarm\data\swarm\images"
+    img_path = r'C:\prdev\mod\RedSwarm\data\swarm\images'
 
-    import_replace_archive_images(
-        img_in=Path(img_path), mod_name='Alberta', pack_to=MOD_DIR
-    )
+    import_replace_archive_images(img_in=Path(img_path), mod_name='Alberta', pack_to=MOD_DIR)

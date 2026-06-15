@@ -6,8 +6,10 @@ from pathlib import Path
 CP_ENV = 'REDCLI_GAME'
 WK_ENV = 'WKIT_EXE'
 
+
 def set_env_var(var_name: str, default_value: str):
     subprocess.run(['setx', var_name, default_value], check=True)
+
 
 try:
     import loguru
@@ -28,7 +30,7 @@ except ImportError:
     stream_handler.setFormatter(formatter)
     logger.addHandler(stream_handler)
     logger.setLevel(logging.INFO)
-    logger.info("Loguru not available, using standard logging.")
+    logger.info('Loguru not available, using standard logging.')
 
 
 WKIT_EXE = Path(os.getenv(WK_ENV, ''))
@@ -59,6 +61,3 @@ while not GAME_EXE.exists() and not GAME_EXE.is_file():
 
 HOT_DIR = Path(GAME_DIR / 'archive/pc/hot')
 MOD_DIR = Path(GAME_DIR / 'archive/pc/mod')
-
-
-

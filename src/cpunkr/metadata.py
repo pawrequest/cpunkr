@@ -10,9 +10,7 @@ searchPhrase = input('Enter the string to search for in class names:   ')
 
 
 metadata_json = input('Enter the path to your metadata.json file: ')
-output_json = input(
-    'Enter the absolute path for the output file including file name and .json:   '
-)
+output_json = input('Enter the absolute path for the output file including file name and .json:   ')
 
 
 def search_and_output(json_data, output_file_path):
@@ -20,9 +18,7 @@ def search_and_output(json_data, output_file_path):
 
     def find_metadata(classes):
         for entry in classes:
-            if (
-                'name' in entry and searchPhrase in entry['name']
-            ):  # .startswith(searchPhrase):
+            if 'name' in entry and searchPhrase in entry['name']:  # .startswith(searchPhrase):
                 matching_entries.append(entry)
 
     if 'classes' in json_data:
