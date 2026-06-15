@@ -2,14 +2,14 @@ from pathlib import Path
 
 from cpunkr.atlas_gen.generate_inkatlas_og_func import generate_atlas_og
 from cpunkr.wkit import wkit_archive_info, wkit_import_convert, wkit_pack
-from cpunkr.config import HOT_DIR, MOD_DIR, logger
+from cpunkr.config import MOD_DIR, HOT_DIR
 
 
 def import_replace_archive_images(
     *,
     mod_name: str,
     img_in: Path,
-    pack_to: Path = None,
+    pack_to: Path = None, # If None, we do not pack the images into an archive.
     atlas_name: str = None,
     generate_inkatlas: bool = True,
     convert_cr2w: bool = True,
@@ -43,7 +43,12 @@ def import_replace_archive_images(
     if pack_to:
         wkit_pack(atlas_images.parent.parent, out_dir=pack_to)  # .archive to game dir hot reload
     if archive_info:
-        wkit_archive_info(pack_to / f'{mod_name}.archive')
+        archive_ = pack_to / f'{mod_name}.archive'
+        if pack_to == HOT_DIR and not archive_.exists() :
+            mod_dir_arch = MOD_DIR / f'{mod_name}.archive'
+            if mod_dir_arch.exists():
+                archive_ = MOD_DIR / f'{mod_name}.archive'
+        wkit_archive_info(archive_)
 
 
 if __name__ == '__main__':
